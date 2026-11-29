@@ -106,6 +106,14 @@
           "highlightEn": "Przebudzenie Tour",
           "highlightStyle": "bold",
           "featured": false
+        },
+        {
+          "textPl": "Antyfest Antyradia- finaliści ",
+          "textEn": "Antyradio Antyfest - finalists ",
+          "highlightPl": "finaliści ",
+          "highlightEn": "Finalists",
+          "highlightStyle": "red",
+          "featured": false
         }
       ]
     },
