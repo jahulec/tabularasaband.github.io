@@ -22,4 +22,8 @@ Quality Gate używa `ubuntu-24.04`, obsługiwanego przez zablokowaną wersję Pl
 
 Do Quality Gate dodano budowanie zasobów, kontrolę zgodności CSS, SEO i testy generatorów. CMS Build również sprawdza zgodność CSS i zapisuje złożony arkusz; CMS Media zapisuje go razem z pozostałymi zasobami.
 
-Pierwszy przebieg samej poprawki runnera: [GitHub Actions](https://github.com/jahulec/tabularasaband.github.io/actions/runs/47108756051). Instalacja przeglądarek, smoke oraz UI/UX przeszły na Ubuntu 24.04. Wynik pełnego przebiegu zmian jest uzupełniany po jego zakończeniu.
+Pierwszy przebieg samej poprawki runnera: [GitHub Actions](https://github.com/jahulec/tabularasaband.github.io/actions/runs/47108756051). Instalacja przeglądarek, smoke oraz UI/UX przeszły na Ubuntu 24.04. Lighthouse dotarł do rzeczywistego problemu strony: na Koncertach biały tekst przycisków biletowych na tle `#f4002f` ma kontrast 4,29:1 przy wymaganych 4,5:1. Dlatego dostępność Koncertów wynosi 96/100 i cały Quality Gate nie jest zielony. Strona główna uzyskała 100/100 w dostępności.
+
+Problem kontrastu jest obecny już przed reorganizacją CSS. Nie zmieniono koloru ani wielkości tekstu, nie wyłączono tego audytu, nie obniżono wymaganego wyniku i nie dodano wyjątku. Wymóg zachowania obecnego wyglądu ma pierwszeństwo przed uzyskaniem zielonego wyniku przez zmianę strony.
+
+Weryfikacja lokalna końcowych zmian: **68/68** (`npm test`: 11 generatorów, 42 smoke, 15 UI/UX), kodowanie, SEO 22 stron oraz zgodność wszystkich czterech paczek CSS — poprawne. Pełne drzewo reguł źródłowych porównano z wersją wyjściową; różnice dotyczą wyłącznie białych znaków. Kolejny przebieg z nową kontrolą zgodności CSS: [GitHub Actions](https://github.com/jahulec/tabularasaband.github.io/actions/runs/47109468901).
