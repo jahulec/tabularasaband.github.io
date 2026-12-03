@@ -244,6 +244,21 @@ content:
           delete: false
         fields:
           - { name: spotifyEmbedUrl, label: Adres osadzenia Spotify, type: string, required: true }
+          - name: singles
+            label: Dyskografia — single
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Tytuł, type: string, required: true }
+              - { name: releaseDate, label: Data premiery, type: date, required: true }
+              - { name: cover, label: Okładka, type: image, required: true }
+              - { name: altPl, label: Opis okładki PL, type: string, required: true }
+              - { name: altEn, label: Opis okładki EN, type: string, required: true }
+              - { name: descriptionPl, label: Opis PL, type: text, required: true }
+              - { name: descriptionEn, label: Opis EN, type: text, required: true }
+              - { name: spotifyUrl, label: Spotify, type: string, required: true }
+              - { name: spotifyEmbedUrl, label: Osadzenie Spotify, type: string, required: true }
+              - { name: streamingUrl, label: Wszystkie serwisy, type: string, required: true }
           - name: videos
             label: Teledyski
             type: object
@@ -339,6 +354,7 @@ content:
                 type: string
                 description: Najczęściej taka sama data; może zawierać godzinę w formacie ISO.
               - { name: title, label: Nazwa wydarzenia i miasto, type: string, required: true }
+              - { name: titleEn, label: Nazwa wydarzenia i miasto EN, type: string }
               - { name: location, label: Pełna lokalizacja, type: string }
               - { name: ticketUrl, label: Link do biletów / wydarzenia, type: string }
               - name: publishToBandsintown

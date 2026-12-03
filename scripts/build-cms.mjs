@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { applyPageMetadata } from "./page-metadata.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const START = (name) => `<!-- CMS:${name}:START -->`;
@@ -170,6 +171,23 @@ ${members}
 
 function renderMusic(music, lang) {
   const pl = lang === "pl";
+  const singles = (music.singles || []).map((single) => `        <article class="song">
+            <h3>${escapeHtml(single.title)}</h3>
+            <p><time datetime="${attr(single.releaseDate)}">${escapeHtml(formatDate(single.releaseDate, lang))}</time> · ${pl ? "Singiel" : "Single"}</p>
+            <img src="${attr(publicPath(single.cover))}" alt="${attr(localeValue(single, "alt", lang))}" width="300" height="300" style="max-width:100%;height:auto" loading="lazy" decoding="async">
+            <p>${escapeHtml(localeValue(single, "description", lang))}</p>
+            <p><a class="home-text-link" href="${attr(single.spotifyUrl)}" target="_blank" rel="noopener noreferrer">${pl ? "Posłuchaj na Spotify" : "Listen on Spotify"}</a></p>
+            <p><a class="home-text-link" href="${attr(single.streamingUrl)}" target="_blank" rel="noopener noreferrer">${pl ? "Wszystkie serwisy" : "All platforms"}</a></p>
+            <div class="spotify-wrapper"><iframe src="${attr(single.spotifyEmbedUrl)}" title="${attr(single.title)} — Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+        </article>`).join("\n");
+  const discography = singles ? `<div class="music-best-tracks"><h2>${pl ? "Dyskografia / Single" : "Discography / Singles"}</h2>${singles}</div>` : "";
+  const recordings = (music.singles || []).map((single) => ({
+    "@context": "https://schema.org", "@type": "MusicRecording", name: single.title,
+    datePublished: single.releaseDate, url: single.spotifyUrl,
+    image: new URL(single.cover, "https://tabularasaband.pl").href,
+    byArtist: { "@type": "MusicGroup", name: "Tabula Rasa", url: "https://tabularasaband.pl/" },
+    sameAs: [single.streamingUrl, single.spotifyUrl],
+  }));
   const videos = music.videos.map((video) => `        <div class="song">
             <h3>${escapeHtml(video.title)}</h3>
             <div class="video-container">
@@ -178,6 +196,7 @@ function renderMusic(music, lang) {
         </div>`).join("\n");
   return `<section id="news" class="music-section music-page">
     <h1 id="welcome">${pl ? "Muzyka" : "Music"}</h1>
+    ${discography}
     <div class="music-best-tracks">
         <h2>${pl ? "Utwory" : "Tracks"}</h2>
         <div class="spotify-wrapper spotify-wrapper-featured">
@@ -188,6 +207,7 @@ function renderMusic(music, lang) {
     <div class="videos videos-with-clips music-videos">
 ${videos}
     </div>
+    <script type="application/ld+json">${JSON.stringify(recordings).replace(/</g, "\\u003c")}</script>
 </section>`;
 }
 
@@ -349,18 +369,20 @@ async function renderPage(file, lang, renderer, cmsDataHash) {
   const filePath = path.join(ROOT, file);
   let html = await fs.readFile(filePath, "utf8");
   html = renderer(html);
+  html = applyPageMetadata(html, metadata[file]);
   html = addCmsDataScript(html, cmsDataHash);
   html = updateFooter(html, site, lang);
   return writeIfChanged(filePath, html);
 }
 
-const [site, home, about, music, press, news] = await Promise.all([
+const [site, home, about, music, press, news, metadata] = await Promise.all([
   readJson("data/site.json"),
   readJson("data/home.json"),
   readJson("data/about.json"),
   readJson("data/music.json"),
   readJson("data/press.json"),
   loadNews(),
+  readJson("data/metadata.json"),
 ]);
 
 // Keep the downloaded filenames while bypassing stale CDN/browser PDF copies.

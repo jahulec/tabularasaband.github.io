@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { applyPageMetadata } from "./page-metadata.mjs";
 
 const ROOT = process.cwd();
+const pageMetadata = JSON.parse(await fs.readFile(path.join(ROOT, "data/metadata.json"), "utf8"));
 const SITE_ORIGIN = "https://tabularasaband.pl";
 const SOCIAL_IMAGE = `${SITE_ORIGIN}/social-card.png`;
 const BRAND_LOGO = `${SITE_ORIGIN}/brand-icon-512.png`;
@@ -218,6 +220,7 @@ for (const fileName of htmlFiles) {
   html = ensureAppleTouchIcon(html);
   html = ensureNewsXDefault(html, fileName);
   html = socialMetadata(html, fileName);
+  html = applyPageMetadata(html, pageMetadata[fileName]);
   html = normalizeAssetReferences(html);
   html = html.replaceAll(`${SITE_ORIGIN}/logo.png`, BRAND_LOGO);
   html = ensureStaticCookieBanner(html, fileName);

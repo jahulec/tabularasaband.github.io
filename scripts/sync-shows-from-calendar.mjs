@@ -22,6 +22,7 @@ const HOME_SHOWS_START = "<!-- HOME_SHOWS_START -->";
 const HOME_SHOWS_END = "<!-- HOME_SHOWS_END -->";
 const HOME_SHOWS_RENDER_LIMIT = 5;
 const BANDSINTOWN_STRING_FIELDS = [
+  "titleEn",
   "venue",
   "country",
   "address",
@@ -329,7 +330,7 @@ function buildShowArticle(show, lang) {
 
   return `    <article class="concert-item koncert" data-show-date="${escapeHtml(show.date)}">
         <time class="concert-date" datetime="${escapeHtml(show.date)}">${dateMarkup}</time>
-        <h3 role="heading" aria-level="2">${escapeHtml(show.title)}</h3>
+        <h3 role="heading" aria-level="2">${escapeHtml(lang === "en" ? show.titleEn || show.title : show.title)}</h3>
         ${ticket.trimStart()}
     </article>`.replace(/\n        \n/, "\n");
 }
@@ -374,7 +375,7 @@ function buildHomeShowArticle(show, lang, index = 0) {
 
   return `        <article class="home-show" data-show-date="${escapeHtml(show.date)}" data-home-motion data-motion-x="${x}" data-motion-y="${y}"${stagger}>
             <time datetime="${escapeHtml(show.date)}">${escapeHtml(formatDate(show.date, lang))}</time>
-            <h3>${escapeHtml(show.title)}</h3>${ticket}
+            <h3>${escapeHtml(lang === "en" ? show.titleEn || show.title : show.title)}</h3>${ticket}
         </article>`;
 }
 

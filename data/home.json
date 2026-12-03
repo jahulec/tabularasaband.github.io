@@ -1,12 +1,12 @@
 {
   "hero": {
-    "eyebrowPl": "oficjalna strona",
-    "eyebrowEn": "official website",
-    "title": "Tabula Rasa",
-    "leadPl": "Nowy singiel <strong>Diamenty</strong> jest już dostępny.",
-    "leadEn": "The new single <strong>Diamenty</strong> is out now.",
-    "primaryLabelPl": "Poznaj Diamenty",
-    "primaryLabelEn": "Discover Diamenty",
+    "eyebrowPl": "Tabula Rasa / nowy singiel",
+    "eyebrowEn": "Tabula Rasa / new single",
+    "title": "Będzie Lepiej",
+    "leadPl": "Nowy singiel <strong>Będzie Lepiej</strong> jest już dostępny.",
+    "leadEn": "The new single <strong>Będzie Lepiej</strong> is out now.",
+    "primaryLabelPl": "Poznaj Będzie Lepiej",
+    "primaryLabelEn": "Discover Będzie Lepiej",
     "primaryUrlPl": "#muzyka",
     "primaryUrlEn": "#music",
     "secondaryLabelPl": "Zobacz koncerty",
@@ -17,15 +17,15 @@
   "release": {
     "kickerPl": "Nowy singiel / teledysk",
     "kickerEn": "New single / music video",
-    "title": "Diamenty",
-    "descriptionPl": "Nowy rozdział Tabula Rasa już wyszedł. Obejrzyj premierowy teledysk i posłuchaj singla w swoim serwisie.",
-    "descriptionEn": "A new Tabula Rasa chapter is out now. Watch the premiere music video and listen to the single on your platform.",
-    "youtubeId": "DQwpv5y-qAU",
+    "title": "Będzie Lepiej",
+    "descriptionPl": "Rock, elektronika i antywojenny przekaz. Obejrzyj nowy teledysk i posłuchaj singla o wolności i nadziei na życie w pokoju.",
+    "descriptionEn": "Rock, electronics and an anti-war message. Watch the new video and hear a single about freedom and the hope of living in peace.",
+    "youtubeId": "DOXqNH3XaXg",
     "statusPl": "Już dostępny",
     "statusEn": "Out now",
-    "bodyPl": "<strong>Diamenty</strong> są już na platformach, a premierowy klip jest dostępny do obejrzenia.",
-    "bodyEn": "<strong>Diamenty</strong> is available on streaming platforms, and the official video is ready to watch.",
-    "videoUrl": "https://www.youtube.com/watch?v=DQwpv5y-qAU",
-    "streamingUrl": "https://e-muzyka.link/TabulaRasaDiamenty"
+    "bodyPl": "<strong>Będzie Lepiej</strong> — premiera 30 listopada 2026. Posłuchaj na Spotify lub wybierz swój serwis streamingowy.",
+    "bodyEn": "<strong>Będzie Lepiej</strong> — released on 30 November 2026. Listen on Spotify or choose your streaming platform.",
+    "videoUrl": "https://www.youtube.com/watch?v=DOXqNH3XaXg",
+    "streamingUrl": "https://e-muzyka.link/tabularasabedzielepiej"
   }
 }

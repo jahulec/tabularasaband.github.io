@@ -9,6 +9,7 @@ on:
       - "script.js"
       - ".pages.yml"
       - "scripts/build-cms.mjs"
+      - "scripts/page-metadata.mjs"
       - "scripts/export-bandsintown-events.mjs"
       - "scripts/sync-shows-from-calendar.mjs"
       - "package.json"

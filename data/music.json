@@ -1,11 +1,47 @@
 {
   "spotifyEmbedUrl": "https://open.spotify.com/embed/artist/6xvV1lYwFaNpyXmlbzdLi3?utm_source=generator&theme=0",
   "videos": [
-    { "title": "Diamenty", "youtubeId": "DQwpv5y-qAU" },
-    { "title": "Lewitacja", "youtubeId": "9pIKakO0nR0" },
-    { "title": "Hybryda", "youtubeId": "qgXjLFixykg" },
-    { "title": "Wszystko To Co Mam", "youtubeId": "_NKiiR6thjE" },
-    { "title": "Ostatni Raz", "youtubeId": "oQN6vtTc-7o" },
-    { "title": "Offline", "youtubeId": "9bAQ1C6MBio" }
+    {
+      "title": "Będzie Lepiej",
+      "youtubeId": "DOXqNH3XaXg"
+    },
+    {
+      "title": "Diamenty",
+      "youtubeId": "DQwpv5y-qAU"
+    },
+    {
+      "title": "Lewitacja",
+      "youtubeId": "9pIKakO0nR0"
+    },
+    {
+      "title": "Hybryda",
+      "youtubeId": "qgXjLFixykg"
+    },
+    {
+      "title": "Wszystko To Co Mam",
+      "youtubeId": "_NKiiR6thjE"
+    },
+    {
+      "title": "Ostatni Raz",
+      "youtubeId": "oQN6vtTc-7o"
+    },
+    {
+      "title": "Offline",
+      "youtubeId": "9bAQ1C6MBio"
+    }
+  ],
+  "singles": [
+    {
+      "title": "Będzie Lepiej",
+      "releaseDate": "2026-11-30",
+      "cover": "/artykul/bedzie-lepiej-cover.webp",
+      "altPl": "Okładka singla Będzie Lepiej zespołu Tabula Rasa",
+      "altEn": "Cover of Będzie Lepiej by Tabula Rasa",
+      "descriptionPl": "Antywojenny singiel o wolności, sprzeciwie wobec przemocy i nadziei na lepsze jutro.",
+      "descriptionEn": "An anti-war single about freedom, resistance to violence and hope for a better tomorrow.",
+      "spotifyUrl": "https://open.spotify.com/track/62KCOh7htfCxlykSQXk2ay",
+      "spotifyEmbedUrl": "https://open.spotify.com/embed/track/62KCOh7htfCxlykSQXk2ay?utm_source=generator&theme=0",
+      "streamingUrl": "https://e-muzyka.link/tabularasabedzielepiej"
+    }
   ]
 }

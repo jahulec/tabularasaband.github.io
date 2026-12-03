@@ -81,11 +81,11 @@ test.describe('Press achievements keep CMS-controlled emphasis', () => {
       const accents = page.locator('.press-achievements .press-red');
       await expect(accents).toHaveCount(redHighlights.length);
       await expect(accents.first()).toHaveCSS('color', 'rgb(255, 36, 79)');
-      await expect(accents.first()).toHaveCSS('font-weight', '800');
+      await expect(accents.first()).toHaveCSS('font-weight', '900');
 
       const featured = page.locator('.press-achievements .achievement-item-featured');
       await expect(featured).toHaveCount(featuredItems.length);
-      await expect(featured.first()).toHaveCSS('font-weight', '800');
+      await expect(featured.first()).toHaveCSS('font-weight', '900');
     });
   }
 });
@@ -326,7 +326,7 @@ test.describe('News editorial reader', () => {
       const cards = page.locator('[data-news-open]');
       const reader = page.locator('[data-news-reader]');
       const grandPrixCard = page.locator('[data-news-open="grand-prix"]');
-      await expect(cards).toHaveCount(5);
+      await expect(cards).toHaveCount(12);
       await grandPrixCard.click();
 
       await expect(reader).toBeVisible();
