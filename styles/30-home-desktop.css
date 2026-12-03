@@ -2201,4 +2201,3 @@ body:has(.home-landing[data-home-motion-root]) > footer.shop-footer::after {
         clip-path: inset(0% round 8px) !important;
     }
 }
-

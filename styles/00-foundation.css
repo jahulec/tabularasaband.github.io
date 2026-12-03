@@ -550,7 +550,7 @@ html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     touch-action: manipulation;
-}	
+}
 
 html, body {
 	background-color: #000;
@@ -561,7 +561,7 @@ html, body {
 	overflow-x: hidden;
     overflow-y: visible;
     touch-action: manipulation;
-}	
+}
 
 html.scroll-locked,
 body.scroll-locked {
@@ -992,7 +992,7 @@ header:not(.shop-header).hidden {
         align-items: center; /* Wyśrodkowanie całej zawartości sekcji */
         width: 100%;
     }
-    
+
 
 
 /* Sekcja Aktualności */
@@ -1031,7 +1031,7 @@ header:not(.shop-header).hidden {
 
 .concerts-section button.active {
   background-color: #ff3366;
-}  
+}
 /* Stylizacja sekcji news */
 .news-section {
     width: 100%;
@@ -1153,7 +1153,7 @@ header:not(.shop-header).hidden {
 .contact-form textarea {
     font-family: 'PoppinsBlack', sans-serif;
 	width: 100%;
-		
+
 }
 
 .form-group input,
@@ -1203,7 +1203,7 @@ header:not(.shop-header).hidden {
     margin-bottom: 5px;
 }
 
-.form-group input, 
+.form-group input,
 .form-group textarea {
     width: 100%;
     padding: 10px;
@@ -1392,12 +1392,12 @@ footer:not(.shop-footer) {
 	.member:hover img {
 		transform: scale(1.1); /* Powiększenie zdjęcia */
 		filter: brightness(0.7); /* Przyciemnienie zdjęcia */
-}	
+}
 
     .member:hover::after {
         opacity: 1; /* Pojawienie się tekstu na hover */
     }
-    
+
 	.slider-container img {
         display: block;
     }
@@ -1527,9 +1527,9 @@ footer:not(.shop-footer) {
 p {
 		text-align: center;
 	}
-	
-	
-	
+
+
+
 .desktop-header, .desktop-footer {
         display: none;
     }
@@ -1539,7 +1539,7 @@ p {
 .mobile-sticky-header {
         display: none;
     }
-	
+
 /* Stylizacja przycisku językowego */
 .language-switcher {
 	        position: absolute;
@@ -1559,7 +1559,7 @@ p {
     transition: background-color 0.3s ease;
 }
 
-	
+
 /* Styl dla dolnego paska nagłówka */
 .mobile-sticky-header {
     position: fixed;
@@ -1887,7 +1887,7 @@ body.menu-open .mobile-sticky-header {
 .member:hover img {
 		transform: scale(1.1); /* Powiększenie zdjęcia */
 		filter: brightness(0.7); /* Przyciemnienie zdjęcia */
-}	
+}
 
 .member.active::after {
         opacity: 1; /* Wyświetlenie tekstu */
@@ -1896,7 +1896,7 @@ body.menu-open .mobile-sticky-header {
 .member:not(.active) img {
         transform: scale(1);
 				filter: brightness(1); /* Przyciemnienie zdjęcia */
-				
+
     }
 
 
@@ -1988,7 +1988,7 @@ body.menu-open .mobile-sticky-header {
         max-width: 100%;
         margin: 0;
     }
-    
+
     .music-section {
         text-align: center;
     }
@@ -2008,4 +2008,3 @@ body.menu-open .mobile-sticky-header {
     }
 
 }
-
