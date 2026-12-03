@@ -19,3 +19,5 @@ Potwierdzono poprawne budowanie, kodowanie, metadane 22 indeksowalnych stron i s
 Końcowe `npm test`: **68/68** — 11 testów generatorów, 42 testy smoke oraz 15 regresji UI/UX. Oczekiwania istniejących testów zaktualizowano dla nowego nagłówka i filmu, 12 aktualności i obecnej grubości fontu 900; nie zmieniano stylów strony.
 
 Publikacja odbywa się przez istniejącą gałąź `main` repozytorium i GitHub Pages dla `tabularasaband.pl`. Nie zmieniano domeny, konfiguracji hostingu ani odbiorców strony.
+
+Wdrożenie `0ae3a6d` zakończyło się statusem `built`. Zweryfikowano HTTP 200 oraz obecność nowego singla na publicznej stronie głównej PL/EN, w aktualnościach i muzyce. CMS Build przeszedł. Quality Gate zatrzymał się przed testami z powodu niewspieranego przez Playwright 1.58.2 systemu Ubuntu 26.04; szczegóły i zalecenie opisano w audycie. Nie deklaruje się udanego CI ani wykonanego Lighthouse.
