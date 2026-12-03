@@ -21,3 +21,14 @@ Końcowe `npm test`: **68/68** — 11 testów generatorów, 42 testy smoke oraz 
 Publikacja odbywa się przez istniejącą gałąź `main` repozytorium i GitHub Pages dla `tabularasaband.pl`. Nie zmieniano domeny, konfiguracji hostingu ani odbiorców strony.
 
 Wdrożenie `0ae3a6d` zakończyło się statusem `built`. Zweryfikowano HTTP 200 oraz obecność nowego singla na publicznej stronie głównej PL/EN, w aktualnościach i muzyce. CMS Build przeszedł. Quality Gate zatrzymał się przed testami z powodu niewspieranego przez Playwright 1.58.2 systemu Ubuntu 26.04; szczegóły i zalecenie opisano w audycie. Nie deklaruje się udanego CI ani wykonanego Lighthouse.
+
+## Korekta po uwagach użytkownika
+
+- Nagłówek hero ponownie brzmi „Tabula Rasa”; promocja „Będzie Lepiej” pozostaje w opisie i sekcji singla.
+- Strona główna pokazuje daty i nazwy koncertów bez linków biletowych. Linki pozostają na podstronie Koncerty, także po kolejnej synchronizacji kalendarza.
+- Z Muzyki usunięto dodany blok dyskografii nad profilem Spotify. Profil Spotify i wszystkie teledyski, w tym „Będzie Lepiej”, pozostały.
+- Podmieniono obrazy Antyfestu i Mocnego WąBRZMIENIA na pliki dostarczone przez użytkownika. Przygotowano WebP i AVIF oraz responsywne `picture/srcset`: szerokości 240/318 px dla Antyfestu i 420/760/1131 px dla Mocnego WąBRZMIENIA. Zachowano proporcje i nie powiększano oryginałów. Plik Antyfestu ma 318 × 159 px.
+- Z nowego akapitu opisu Press usunięto wzmiankę o wygranej w Wąbrzeźnie. Z obu wskazanych osiągnięć usunięto daty w nawiasach.
+- Wszystkie korekty dotyczą PL i EN. Zalecenia audytu pozostają niewdrożone.
+
+Weryfikacja korekty: budowanie CMS, kodowanie, SEO dla 22 stron, 11 testów generatorów i 7 testów przeglądarkowych — wszystko zakończone powodzeniem. Dodatkowo sprawdzono brak biletów w sekcji landing page, obecność biletów na podstronie, brak usuniętego bloku Muzyki, poprawność treści Press i istnienie wszystkich wariantów grafik.

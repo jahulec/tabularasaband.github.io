@@ -117,6 +117,16 @@ function renderHomeRelease(home, lang) {
 </section>`;
 }
 
+function renderArticlePicture(article, lang, className = "", sizes = "(max-width: 760px) 100vw, 760px") {
+  const cover = publicPath(article.cover);
+  const base = cover.replace(/-w\d+\.webp$/, "");
+  const widths = Array.isArray(article.coverWidths) && base !== cover ? article.coverWidths : [];
+  const srcset = (format) => widths.map((width) => `${attr(base)}-w${Number(width)}.${format} ${Number(width)}w`).join(", ");
+  const sources = widths.length ? `<source type="image/avif" srcset="${srcset("avif")}" sizes="${attr(sizes)}"><source type="image/webp" srcset="${srcset("webp")}" sizes="${attr(sizes)}">` : "";
+  const dimensions = article.coverWidth && article.coverHeight ? ` width="${Number(article.coverWidth)}" height="${Number(article.coverHeight)}"` : "";
+  return `<picture${className ? ` class="${attr(className)}"` : ""}>${sources}<img src="${attr(cover)}" alt="${attr(localeValue(article, "alt", lang))}"${dimensions} loading="lazy" decoding="async"></picture>`;
+}
+
 function renderHomeNews(news, lang) {
   const pl = lang === "pl";
   const page = pl ? "news.html" : "news-en.html";
@@ -127,7 +137,7 @@ function renderHomeNews(news, lang) {
       ? configuredLines.map((line) => `<span class="home-news-v2-title-line">${escapeHtml(line)}</span>`).join("")
       : escapeHtml(localeValue(article, "title", lang));
     return `        <a class="home-news-v2-card${featured}" href="${page}#${attr(article.slug)}" data-home-motion data-motion-y="${index === 0 ? "-16" : "8"}" data-motion-x="${index % 2 ? "10" : "-10"}">
-            <picture><img src="${attr(publicPath(article.cover))}" alt="${attr(localeValue(article, "alt", lang))}" loading="lazy" decoding="async"></picture>
+            ${renderArticlePicture(article, lang, "", "(max-width: 760px) 100vw, 420px")}
             <span class="home-news-v2-copy">
                 <span>${escapeHtml(localeValue(article, "category", lang))} / ${escapeHtml(article.date)}</span>
                 <strong>${title}</strong>
@@ -171,23 +181,6 @@ ${members}
 
 function renderMusic(music, lang) {
   const pl = lang === "pl";
-  const singles = (music.singles || []).map((single) => `        <article class="song">
-            <h3>${escapeHtml(single.title)}</h3>
-            <p><time datetime="${attr(single.releaseDate)}">${escapeHtml(formatDate(single.releaseDate, lang))}</time> · ${pl ? "Singiel" : "Single"}</p>
-            <img src="${attr(publicPath(single.cover))}" alt="${attr(localeValue(single, "alt", lang))}" width="300" height="300" style="max-width:100%;height:auto" loading="lazy" decoding="async">
-            <p>${escapeHtml(localeValue(single, "description", lang))}</p>
-            <p><a class="home-text-link" href="${attr(single.spotifyUrl)}" target="_blank" rel="noopener noreferrer">${pl ? "Posłuchaj na Spotify" : "Listen on Spotify"}</a></p>
-            <p><a class="home-text-link" href="${attr(single.streamingUrl)}" target="_blank" rel="noopener noreferrer">${pl ? "Wszystkie serwisy" : "All platforms"}</a></p>
-            <div class="spotify-wrapper"><iframe src="${attr(single.spotifyEmbedUrl)}" title="${attr(single.title)} — Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-        </article>`).join("\n");
-  const discography = singles ? `<div class="music-best-tracks"><h2>${pl ? "Dyskografia / Single" : "Discography / Singles"}</h2>${singles}</div>` : "";
-  const recordings = (music.singles || []).map((single) => ({
-    "@context": "https://schema.org", "@type": "MusicRecording", name: single.title,
-    datePublished: single.releaseDate, url: single.spotifyUrl,
-    image: new URL(single.cover, "https://tabularasaband.pl").href,
-    byArtist: { "@type": "MusicGroup", name: "Tabula Rasa", url: "https://tabularasaband.pl/" },
-    sameAs: [single.streamingUrl, single.spotifyUrl],
-  }));
   const videos = music.videos.map((video) => `        <div class="song">
             <h3>${escapeHtml(video.title)}</h3>
             <div class="video-container">
@@ -196,7 +189,6 @@ function renderMusic(music, lang) {
         </div>`).join("\n");
   return `<section id="news" class="music-section music-page">
     <h1 id="welcome">${pl ? "Muzyka" : "Music"}</h1>
-    ${discography}
     <div class="music-best-tracks">
         <h2>${pl ? "Utwory" : "Tracks"}</h2>
         <div class="spotify-wrapper spotify-wrapper-featured">
@@ -207,7 +199,6 @@ function renderMusic(music, lang) {
     <div class="videos videos-with-clips music-videos">
 ${videos}
     </div>
-    <script type="application/ld+json">${JSON.stringify(recordings).replace(/</g, "\\u003c")}</script>
 </section>`;
 }
 
@@ -311,7 +302,7 @@ function renderPress(site, press, about, lang) {
 function renderNews(news, lang) {
   const pl = lang === "pl";
   const cards = news.map((article) => `<a class="news-hub-card" href="#${attr(article.slug)}" data-news-open="${attr(article.slug)}" aria-label="${pl ? "Czytaj" : "Read"}: ${attr(localeValue(article, "title", lang))}">
-                <picture><img src="${attr(publicPath(article.cover))}" alt="${attr(localeValue(article, "alt", lang))}" loading="lazy" decoding="async"></picture>
+                ${renderArticlePicture(article, lang, "", "(max-width: 760px) 100vw, 420px")}
                 <span class="home-news-v2-copy"><time datetime="${attr(article.datePrecision === "year" ? article.date.slice(0, 4) : article.date)}">${escapeHtml(articleDate(article, lang))}</time><strong>${escapeHtml(localeValue(article, "title", lang))}</strong></span>
             </a>`).join("\n            ");
 
@@ -320,7 +311,7 @@ function renderNews(news, lang) {
     const ctaUrl = localeValue(article, "ctaUrl", lang);
     const cta = ctaUrl ? `<p class="news-reader-action"><a href="${attr(ctaUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(localeValue(article, "ctaLabel", lang) || (pl ? "Zobacz więcej" : "Learn more"))}${new URL(ctaUrl, "https://tabularasaband.pl").hostname === "patronite.pl" ? "" : ' <span aria-hidden="true">↗</span>'}</a></p>` : "";
     return `<article class="news-reader-story" data-news-article="${attr(article.slug)}" aria-labelledby="article-${attr(article.slug)}-title" hidden>
-        <picture class="news-reader-media"><img src="${attr(publicPath(article.cover))}" alt="${attr(localeValue(article, "alt", lang))}"></picture>
+        ${renderArticlePicture(article, lang, "news-reader-media")}
         <div class="news-reader-copy" tabindex="0">
             <div class="news-reader-heading"><p class="news-reader-meta"><time datetime="${attr(article.datePrecision === "year" ? article.date.slice(0, 4) : article.date)}">${escapeHtml(articleDate(article, lang))}</time><span>${escapeHtml(localeValue(article, "category", lang))}</span></p><h2 id="article-${attr(article.slug)}-title">${escapeHtml(localeValue(article, "title", lang))}</h2><p class="news-reader-lead">${escapeHtml(localeValue(article, "lead", lang))}</p></div>
             <div class="news-reader-prose">${localeValue(article, "body", lang)}${video}${cta}</div>

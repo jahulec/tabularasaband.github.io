@@ -1,21 +1,21 @@
 {
-  "descriptionPl": "<p>Tabula Rasa to zespół eksplorujący nowe obszary rocka, tworząc połączenie rocka eksperymentalnego, elektronicznego i hard rocka. Muzyka zespołu łączy potężne riffy gitarowe z nowoczesnymi syntezatorami.</p><p>To muzyka pełna kontrastów — od hardrockowych uderzeń przez funk rock i post-grunge po nostalgiczne przestrzenie dźwiękowe.</p><p>Najnowszy singiel „Będzie Lepiej” ukazał się 30 listopada 2026 roku. To utwór o antywojennym przesłaniu, łączący gitarową energię z elektroniką. W listopadzie zespół wystąpił w finale Antyfestu Antyradia i zdobył I miejsce w konkursie Mocne WąBRZMIENIE w Wąbrzeźnie.</p>",
-  "descriptionEn": "<p>Tabula Rasa is a Warsaw-based rock band formed in 2023. The group blends experimental rock, electronic textures and hard rock into a sound built on heavy guitar riffs and modern synth layers.</p><p>The songs move between high-energy hooks and darker, atmospheric passages.</p><p>The latest single, “Będzie Lepiej”, was released on 30 November 2026. It combines guitars and electronics with an anti-war message. In November, the band played in the Antyfest Antyradia final and won first place at Mocne WąBRZMIENIE in Wąbrzeźno.</p>",
+  "descriptionPl": "<p>Tabula Rasa to zespół eksplorujący nowe obszary rocka, tworząc połączenie rocka eksperymentalnego, elektronicznego i hard rocka. Muzyka zespołu łączy potężne riffy gitarowe z nowoczesnymi syntezatorami.</p><p>To muzyka pełna kontrastów — od hardrockowych uderzeń przez funk rock i post-grunge po nostalgiczne przestrzenie dźwiękowe.</p><p>Najnowszy singiel „Będzie Lepiej” ukazał się 30 listopada 2026 roku. To utwór o antywojennym przesłaniu, łączący gitarową energię z elektroniką. W listopadzie zespół wystąpił w finale Antyfestu Antyradia.</p>",
+  "descriptionEn": "<p>Tabula Rasa is a Warsaw-based rock band formed in 2023. The group blends experimental rock, electronic textures and hard rock into a sound built on heavy guitar riffs and modern synth layers.</p><p>The songs move between high-energy hooks and darker, atmospheric passages.</p><p>The latest single, “Będzie Lepiej”, was released on 30 November 2026. It combines guitars and electronics with an anti-war message. In November, the band played in the Antyfest Antyradia final.</p>",
   "achievements": [
     {
       "year": 2026,
       "items": [
         {
-          "textPl": "Antyfest Antyradia — finałowa piątka, Hard Rock Cafe w Warszawie (27 listopada)",
-          "textEn": "Antyfest Antyradia — one of five finalists, Hard Rock Cafe in Warsaw (27 November)",
+          "textPl": "Antyfest Antyradia — finałowa piątka, Hard Rock Cafe w Warszawie",
+          "textEn": "Antyfest Antyradia — one of five finalists, Hard Rock Cafe in Warsaw",
           "highlightPl": "finałowa piątka",
           "highlightEn": "one of five finalists",
           "highlightStyle": "red",
           "featured": false
         },
         {
-          "textPl": "Mocne WąBRZMIENIE, Wąbrzeźno — I miejsce (21 listopada)",
-          "textEn": "Mocne WąBRZMIENIE, Wąbrzeźno — 1st place (21 November)",
+          "textPl": "Mocne WąBRZMIENIE, Wąbrzeźno — I miejsce",
+          "textEn": "Mocne WąBRZMIENIE, Wąbrzeźno — 1st place",
           "highlightPl": "I miejsce",
           "highlightEn": "1st place",
           "highlightStyle": "red",

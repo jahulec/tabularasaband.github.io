@@ -11,10 +11,17 @@
   "leadEn": "On 21 November, we won first place in the Mocne WąBRZMIENIE rock competition at Wąbrzeźno Cultural Centre.",
   "bodyPl": "<p>Wracamy z Wąbrzeźna z I miejscem! W sobotę 21 listopada 2026 na scenie Wąbrzeskiego Domu Kultury zaprezentowało się dziesięć zespołów z różnych stron Polski.</p><p>Jury przyznało nam pierwszą nagrodę. Drugie miejsce zajęła Wataha, a trzecie Fire Aspect. Wieczór zakończył koncert zespołu 4 Szmery.</p><p>Dziękujemy jury, organizatorom, ekipie technicznej i wszystkim pod sceną. Gratulujemy pozostałym uczestnikom — dobrze było spotkać się przy autorskiej muzyce i mocnym graniu.</p><p>To kolejne wyróżnienie w naszym koncertowym 2026 roku. Zestawienie osiągnięć znajdziecie w sekcji Press, a relację organizatora pod linkiem poniżej.</p>",
   "bodyEn": "<p>We returned from Wąbrzeźno with first place! On Saturday, 21 November 2026, ten bands from across Poland performed at Wąbrzeźno Cultural Centre.</p><p>The jury awarded us first prize, with Wataha taking second place and Fire Aspect third. The evening closed with a show by 4 Szmery.</p><p>Thank you to the jury, organisers, technical crew and everyone in the audience. Congratulations to all the other bands — it was great to meet through original music and live rock.</p><p>This adds another highlight to our 2026. Visit Press for our achievements, or read the organiser’s report below.</p>",
-  "cover": "/logo.png",
-  "altPl": "Logo zespołu Tabula Rasa",
-  "altEn": "Tabula Rasa band logo",
+  "cover": "/artykul/mocne-wabrzmienie-w1131.webp",
+  "altPl": "Plakat konkursu Mocne WąBRZMIENIE w Wąbrzeźnie",
+  "altEn": "Poster for the Mocne WąBRZMIENIE competition in Wąbrzeźno",
   "ctaUrl": "https://wdkwabrzezno.pl/wabrzezno-rockowa-stolica-polski-dzieki-mocne-wabrzmienie/",
   "ctaLabelPl": "Relacja Wąbrzeskiego Domu Kultury",
-  "ctaLabelEn": "Read the organiser’s report"
+  "ctaLabelEn": "Read the organiser’s report",
+  "coverWidth": 1131,
+  "coverHeight": 1600,
+  "coverWidths": [
+    420,
+    760,
+    1131
+  ]
 }

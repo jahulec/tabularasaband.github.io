@@ -120,7 +120,7 @@ test("renders the homepage with the same upcoming order and a future-show buffer
   assert.doesNotMatch(html, /home-show-date-/);
   assert.match(html, /data-motion-x="72"/);
   assert.match(html, /data-motion-x="-72"/);
-  assert.match(html, /Tickets \/ more/);
+  assert.doesNotMatch(html, /Tickets \/ more|home-show-link|https:\/\/tickets\.example/);
   assert.match(html, /2026-09-12/);
 });
 

@@ -364,18 +364,13 @@ ${LIST_END}`;
 }
 
 function buildHomeShowArticle(show, lang, index = 0) {
-  const ticketLabel = lang === "en" ? "Tickets / more" : "Bilety / wi\u0119cej";
-  const ticket = show.ticketUrl
-    ? `\n            <a class="home-text-link home-show-link" href="${escapeHtml(show.ticketUrl)}">${ticketLabel}</a>`
-    : "";
-
   const x = index % 2 === 0 ? 72 : -72;
   const y = 0;
   const stagger = index > 0 ? ` data-motion-stagger="${(index * 0.08).toFixed(2)}"` : "";
 
   return `        <article class="home-show" data-show-date="${escapeHtml(show.date)}" data-home-motion data-motion-x="${x}" data-motion-y="${y}"${stagger}>
             <time datetime="${escapeHtml(show.date)}">${escapeHtml(formatDate(show.date, lang))}</time>
-            <h3>${escapeHtml(lang === "en" ? show.titleEn || show.title : show.title)}</h3>${ticket}
+            <h3>${escapeHtml(lang === "en" ? show.titleEn || show.title : show.title)}</h3>
         </article>`;
 }
 
