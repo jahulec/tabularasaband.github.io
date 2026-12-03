@@ -29,3 +29,9 @@ Problem kontrastu jest obecny już przed reorganizacją CSS. Nie zmieniono kolor
 Weryfikacja lokalna końcowych zmian: **68/68** (`npm test`: 11 generatorów, 42 smoke, 15 UI/UX), kodowanie, SEO 22 stron oraz zgodność wszystkich czterech paczek CSS — poprawne. Pełne drzewo reguł źródłowych porównano z wersją wyjściową; różnice dotyczą wyłącznie białych znaków. Kolejny przebieg z nową kontrolą zgodności CSS: [GitHub Actions](https://github.com/jahulec/tabularasaband.github.io/actions/runs/47109468901).
 
 Ten kolejny przebieg potwierdził zgodność CSS na Linux, testy generatorów i smoke, a następnie ujawnił niestabilność starego testu przewijania `/shop.html`: początkowy pomiar zakładał nadmiar treści, choć po ustaleniu fontów krótka strona mieściła się w oknie. Test poprawiono, czekając na fonty i mierząc aktualny zakres przy każdej próbie. Strona z nadmiarem treści nadal musi się przewijać; blokady przewijania i przechwytywanie gestu są nadal sprawdzane. Trzy kolejne lokalne powtórzenia tego testu przeszły. Nie zmieniano kodu strony ani CSS w celu usunięcia błędu testu.
+
+## Wynik końcowy
+
+[Przebieg końcowego kodu na main](https://github.com/jahulec/tabularasaband.github.io/actions/runs/47110497526) potwierdził instalację przeglądarek, kodowanie, budowanie, zgodność CSS, SEO, generatory, smoke i UI/UX. Poprawiony test przewijania przeszedł także w Linux. CMS Build i GitHub Pages zakończyły się powodzeniem; sprawdzono również SHA-256 czterech publicznie serwowanych paczek CSS względem wyjściowego wyglądu.
+
+Cały Quality Gate nadal ma wynik negatywny wyłącznie na etapie Lighthouse: kontrast przycisków Koncertów daje dostępność 96/100, a LCP mobilnej strony głównej wyniósł 4651 ms przy progu 4500 ms. W pierwszym pomiarze tego samego wyglądu LCP wynosił 4396 ms. Żadnego z tych progów nie obniżono. Naprawiono uruchamianie CI, ale nie deklaruje się zielonego całego Quality Gate ani rozwiązania wszystkich wcześniejszych problemów jakości strony.
