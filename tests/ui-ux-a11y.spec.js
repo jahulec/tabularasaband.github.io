@@ -30,6 +30,7 @@ test.describe('UI/UX a11y regressions', () => {
       '/gallery.html',
     ]) {
       await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await page.evaluate(() => document.fonts.ready);
 
       const state = await page.evaluate(() => {
         const target = document.elementFromPoint(320, 620) || document.body;
@@ -50,12 +51,6 @@ test.describe('UI/UX a11y regressions', () => {
 
         const htmlStyle = getComputedStyle(document.documentElement);
         const bodyStyle = getComputedStyle(document.body);
-        const scrollingElement = document.scrollingElement || document.documentElement;
-        const flowContentBottom = Array.from(document.body.children).reduce((bottom, element) => {
-          const position = getComputedStyle(element).position;
-          if (position === 'fixed' || position === 'absolute') return bottom;
-          return Math.max(bottom, element.getBoundingClientRect().bottom + scrollingElement.scrollTop);
-        }, 0);
         return {
           moveAccepted,
           menuOpen: document.body.classList.contains('menu-open'),
@@ -63,10 +58,6 @@ test.describe('UI/UX a11y regressions', () => {
           bodyLocked: document.body.classList.contains('scroll-locked'),
           htmlOverflowY: htmlStyle.overflowY,
           bodyTouchAction: bodyStyle.touchAction,
-          // Fixed overlays can inflate scrollHeight without creating a real page scroll range.
-          canScroll:
-            flowContentBottom > window.innerHeight + 16 &&
-            scrollingElement.scrollHeight > scrollingElement.clientHeight + 16,
         };
       });
 
@@ -77,18 +68,21 @@ test.describe('UI/UX a11y regressions', () => {
       expect(state.htmlOverflowY, `${path} hides root overflow`).not.toBe('hidden');
       expect(state.bodyTouchAction, `${path} does not allow vertical panning`).toContain('pan-y');
 
-      if (state.canScroll) {
-        await expect.poll(async () => {
-          return page.evaluate(() => {
-            const scrollingElement = document.scrollingElement || document.documentElement;
-            scrollingElement.scrollTop = Math.min(
-              600,
-              Math.max(0, scrollingElement.scrollHeight - scrollingElement.clientHeight),
-            );
-            return scrollingElement.scrollTop;
-          });
-        }, { message: `${path} cannot change scroll position` }).toBeGreaterThan(0);
-      }
+      await expect.poll(async () => page.evaluate(() => {
+        const scrollingElement = document.scrollingElement || document.documentElement;
+        // Measure the current layout on each attempt. A short page may stop
+        // overflowing when its font finishes loading or the shared footer settles.
+        // Fixed overlays must not turn a page that fits into a scrolling requirement.
+        const flowContentBottom = Array.from(document.body.children).reduce((bottom, element) => {
+          const position = getComputedStyle(element).position;
+          if (position === 'fixed' || position === 'absolute') return bottom;
+          return Math.max(bottom, element.getBoundingClientRect().bottom + scrollingElement.scrollTop);
+        }, 0);
+        const range = scrollingElement.scrollHeight - scrollingElement.clientHeight;
+        if (flowContentBottom <= window.innerHeight + 16 || range <= 16) return 'fits';
+        scrollingElement.scrollTop = Math.min(600, range);
+        return scrollingElement.scrollTop > 0 ? 'scrolls' : 'blocked';
+      }), { message: `${path} cannot change scroll position` }).not.toBe('blocked');
     }
 
     await context.close();
