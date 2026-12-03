@@ -1,4 +1,5 @@
 const { test, expect, webkit } = require('@playwright/test');
+const homeData = require('../data/home.json');
 
 test.describe('UI/UX a11y regressions', () => {
   test('Android-style vertical gestures stay native across content pages', async ({ browser }) => {
@@ -447,7 +448,7 @@ test.describe('UI/UX a11y regressions', () => {
       await page.goto(check.path, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(450);
       await expect(page.locator('.home-hero')).toBeVisible();
-      await expect(page.locator('#homeHeroTitle')).toHaveText('Tabula Rasa');
+      await expect(page.locator('#homeHeroTitle')).toHaveText(homeData.hero.title);
       await expect(page.locator('#welcome')).toHaveText(check.newsTitlePattern);
       await expect(page.locator('.home-music-feature')).toBeVisible();
       await expect(page.locator('.home-shows')).toBeVisible();
@@ -468,7 +469,7 @@ test.describe('UI/UX a11y regressions', () => {
         await page.waitForTimeout(450);
         await page.evaluate(() => window.scrollTo(0, 0));
         await expect(page.locator('.home-hero')).toBeVisible();
-        await expect(page.locator('#homeHeroTitle')).toHaveText('Tabula Rasa');
+        await expect(page.locator('#homeHeroTitle')).toHaveText(homeData.hero.title);
         await expect(page.locator('#welcome')).toHaveText(check.newsTitlePattern);
 
         const mobileLayout = await page.evaluate(() => {
@@ -624,7 +625,7 @@ test.describe('UI/UX a11y regressions', () => {
 
       await page.setViewportSize({ width: 1366, height: 900 });
       await page.waitForTimeout(450);
-      await expect(page.locator('#homeHeroTitle')).toHaveText('Tabula Rasa');
+      await expect(page.locator('#homeHeroTitle')).toHaveText(homeData.hero.title);
       await expect(page.locator('#welcome')).toHaveText(check.newsTitlePattern);
     }
   });
@@ -666,7 +667,7 @@ test.describe('UI/UX a11y regressions', () => {
     await expect(video.locator('iframe')).toHaveCount(0);
     await facade.click();
     await expect(video.locator('iframe')).toHaveCount(1);
-    await expect(video.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/DOXqNH3XaXg/);
-    await expect(video.locator('iframe')).toHaveAttribute('title', /Będzie Lepiej/);
+    await expect(video.locator('iframe')).toHaveAttribute('src', `https://www.youtube-nocookie.com/embed/${homeData.release.youtubeId}?autoplay=1&rel=0`);
+    await expect(video.locator('iframe')).toHaveAttribute('title', `Tabula Rasa - ${homeData.release.title}`);
   });
 });

@@ -1,0 +1,486 @@
+/* Slider compositing: the incoming frame always sits above the outgoing one,
+   while the dimmer remains above both. This removes intermittent layer swaps. */
+.background-slider img {
+    z-index: 0;
+    isolation: isolate;
+}
+
+.background-slider img.is-leaving {
+    z-index: 1;
+}
+
+.background-slider img.active {
+    z-index: 2;
+}
+
+.background-slider::after {
+    z-index: 3;
+}
+
+@media (max-width: 760px) {
+    body.home-landing-page .home-landing-hero {
+        display: grid !important;
+        align-items: end !important;
+        justify-items: center !important;
+        text-align: center !important;
+    }
+
+    body.home-landing-page .home-landing-hero .home-hero-copy,
+    body.home-landing-page .home-landing-hero .home-hero-copy > p,
+    body.home-landing-page .home-landing-hero .home-hero-eyebrow,
+    body.home-landing-page .home-landing-hero h1 {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: center !important;
+    }
+
+    body.home-landing-page .home-landing-hero .home-hero-actions {
+        width: min(100%, 24rem) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    body.home-landing-page .home-news-v2 .home-section-lead::before {
+        content: "[03]";
+        display: block;
+        margin-bottom: 12px;
+        color: rgba(248, 245, 239, 0.38);
+        font-family: var(--tr-font-display);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0;
+        line-height: 1;
+    }
+}
+
+/* Final mobile landing stability override. This must follow the slider motion rules. */
+body.home-landing-page > footer.shop-footer,
+body:has(.home-landing[data-home-motion-root]) > footer.shop-footer {
+    border-top: 0 !important;
+}
+
+body.home-landing-page > footer.shop-footer::before,
+body:has(.home-landing[data-home-motion-root]) > footer.shop-footer::before {
+    content: none !important;
+    display: none !important;
+}
+
+@keyframes tr-home-show-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes tr-mobile-slider-zoom {
+    from { transform: scale(1.008); }
+    to { transform: scale(1.025); }
+}
+
+@media (max-width: 760px) {
+    .background-slider {
+        height: var(--tr-mobile-slider-height, 100lvh) !important;
+        min-height: var(--tr-mobile-slider-height, 100lvh) !important;
+        contain: none !important;
+        transform: none !important;
+    }
+
+    @supports not (height: 100lvh) {
+        .background-slider {
+            height: var(--tr-mobile-slider-height, 100vh) !important;
+            min-height: var(--tr-mobile-slider-height, 100vh) !important;
+        }
+    }
+
+    .background-slider img,
+    .background-slider img.active,
+    .background-slider img.is-leaving,
+    .background-slider img.active.zoom-start,
+    .background-slider img.zoom {
+        animation: none !important;
+        transform: none !important;
+        /* Keep the visible crossfade, but never animate the image geometry on mobile. */
+        transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+        will-change: opacity !important;
+    }
+
+    .background-slider img.active {
+        animation: tr-mobile-slider-zoom 8s ease-out both !important;
+        transform: scale(1.008) !important;
+        will-change: opacity, transform !important;
+    }
+
+    body.home-landing-page > footer.shop-footer,
+    body:has(.home-landing[data-home-motion-root]) > footer.shop-footer {
+        contain: none !important;
+        content-visibility: visible !important;
+        contain-intrinsic-size: auto !important;
+        overflow: visible !important;
+        transform: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background: rgba(7, 8, 10, 0.9) !important;
+    }
+
+    body.home-landing-page .home-landing > .home-section {
+        content-visibility: visible !important;
+        contain-intrinsic-size: auto !important;
+    }
+
+    body.home-landing-page .home-news-v2 .home-news-v2-copy,
+    body.home-landing-page .home-news-v2 .home-news-v2-copy > span,
+    body.home-landing-page .home-news-v2 .home-news-v2-copy strong,
+    body.home-landing-page .home-news-v2 .home-news-v2-copy small {
+        align-items: center !important;
+        align-self: center !important;
+        text-align: center !important;
+    }
+
+    body.home-landing-page .home-shows.home-shows-animated .home-show {
+        animation: tr-home-show-enter 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
+    }
+
+    body.home-landing-page .home-shows.home-shows-animated .home-show:nth-child(2) {
+        animation-delay: 90ms !important;
+    }
+
+    body.home-landing-page .home-shows.home-shows-animated .home-show:nth-child(3) {
+        animation-delay: 180ms !important;
+    }
+}
+
+/* Mobile landing fixes: centre every news-card caption on the card axis and
+   make the concert cards visibly enter as they are reached while scrolling. */
+@media (max-width: 760px) {
+    body.home-landing-page .home-news-v2 .home-news-v2-copy {
+        position: absolute !important;
+        inset: 0 !important;
+        display: flex !important;
+        height: 100% !important;
+        justify-self: stretch !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: clamp(18px, 6vw, 28px) !important;
+        gap: 7px !important;
+        box-sizing: border-box;
+    }
+
+    body.home-landing-page .home-news-v2 .home-news-v2-copy > span,
+    body.home-landing-page .home-news-v2 .home-news-v2-copy > strong,
+    body.home-landing-page .home-news-v2 .home-news-v2-copy > small {
+        display: block;
+        width: 100% !important;
+        max-width: none !important;
+        margin-inline: 0 !important;
+        text-align: center !important;
+    }
+
+    body.home-landing-page .home-news-v2 .home-news-v2-copy > strong {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        width: 100% !important;
+        max-width: none !important;
+        margin-inline: auto !important;
+        font-family: 'PoppinsCard', 'Poppins', sans-serif !important;
+        font-size: clamp(0.95rem, 4vw, 1.05rem) !important;
+        font-weight: 400 !important;
+        line-height: 1.08 !important;
+        letter-spacing: -0.02em !important;
+        text-align: center !important;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
+        text-wrap: wrap;
+    }
+
+    body.home-landing-page .home-news-v2 .home-news-v2-title-line {
+        display: block;
+        max-width: 100%;
+        margin-inline: auto;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    body.home-landing-page .home-news-v2 .home-news-v2-copy > span,
+    body.home-landing-page .home-news-v2 .home-news-v2-copy > small {
+        font-size: clamp(0.62rem, 2.8vw, 0.72rem) !important;
+        line-height: 1.2 !important;
+        white-space: nowrap;
+    }
+
+    body.home-landing-page.home-motion-static
+        .home-landing[data-home-motion-root]
+        .home-shows
+        .home-show.home-show-desktop-motion {
+        opacity: 1 !important;
+        transform:
+            translate3d(var(--motion-x-current, 0px), var(--motion-y-current, 0px), 0)
+            rotate(var(--motion-rotate-current, 0deg))
+            scale(var(--motion-scale-current, 1)) !important;
+        transition: none !important;
+        will-change: transform !important;
+    }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    body.home-landing-page.home-motion-static
+        .home-landing[data-home-motion-root]
+        .home-shows
+        .home-show.home-show-desktop-motion {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* Keep the Patronite backdrop blurred in colour at every breakpoint. */
+body.home-landing-page .home-landing[data-home-motion-root] #patronite.home-patronite {
+    background: rgba(8, 9, 11, 0.48) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+    backdrop-filter: blur(18px) saturate(1.2) !important;
+}
+
+/* News index follows the landing typography and open photo layout. */
+body.news-index-page #news.news-hub-page .page-hero-title {
+    font-family: var(--tr-font-display) !important;
+    font-size: clamp(2.5rem, 5.4vw, 5.25rem) !important;
+    line-height: 1.08 !important;
+    text-transform: uppercase;
+}
+body.news-index-page #news .page-hero-subtitle,
+body.news-index-page #news .page-hero-eyebrow {
+    display: none;
+}
+body.news-index-page .news-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+    align-items: stretch;
+}
+body.news-index-page .news-hub-card {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+    grid-column: auto;
+    min-height: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    text-decoration: none;
+    transform: none !important;
+}
+body.news-index-page .news-hub-card::after {
+    content: none;
+}
+body.news-index-page #news .news-hub-card picture {
+    position: relative;
+    inset: auto !important;
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 10;
+    height: auto !important;
+    transform: none !important;
+    border-radius: 0;
+}
+body.news-index-page .news-hub-card picture img {
+    height: 100%;
+    transform: scale(1) !important;
+    transition: transform 240ms ease;
+}
+body.news-index-page .news-hub-card .home-news-v2-copy {
+    flex: 1;
+    align-self: stretch;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 4px 8px;
+    text-align: center !important;
+}
+body.news-index-page .news-hub-card .home-news-v2-copy > span,
+body.news-index-page .news-hub-card .home-news-v2-copy small,
+body.news-index-page .news-hub-card .home-news-v2-copy strong {
+    text-align: center !important;
+    max-width: none;
+    white-space: normal;
+}
+body.news-index-page .news-hub-card .home-news-v2-copy time {
+    font-family: var(--tr-font-meta);
+    color: #ff3558;
+    letter-spacing: 0.04em;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+}
+body.news-index-page .news-hub-card .home-news-v2-copy strong {
+    font-family: var(--tr-font-display);
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 1.8vw, 1.8rem) !important;
+    line-height: 1.16 !important;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+}
+body.news-index-page .news-hub-card:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    body.news-index-page .news-hub-card:hover picture img {
+        transform: scale(1.035) !important;
+    }
+}
+@media (max-width: 1100px) {
+    body.news-index-page .news-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 640px) {
+    body.news-index-page .news-hub-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+
+/* Use one genuine Black face; never fall back to a regular card/body face. */
+body,
+body :where(h1, h2, h3, h4, p, a, span, small, strong, time, label, button, input, select, textarea, li, td, th) {
+    font-family: var(--tr-font-display) !important;
+    font-weight: 900 !important;
+}
+body.home-landing-page .home-news-v2-copy,
+body.home-landing-page .home-news-v2-copy > span,
+body.home-landing-page .home-news-v2-copy strong,
+body.home-landing-page .home-news-v2-copy small {
+    font-weight: 900 !important;
+}
+body.home-landing-page .home-landing[data-home-motion-root] #news.home-news-v2 .home-news-v2-copy > strong {
+    font-weight: 900 !important;
+}
+
+@media (max-width: 760px) {
+    /* Keep native touch scrolling free of full-section backdrop recompositing. */
+    body.home-landing-page .home-landing[data-home-motion-root] > .home-section[data-home-section],
+    body.home-landing-page .home-landing[data-home-motion-root] > #patronite.home-patronite[data-home-section],
+    body.home-landing-page .home-landing[data-home-motion-root] > #news.home-news-v2[data-home-section] {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    /* Blur a local image once instead of resampling the scrolling page behind it. */
+    body.home-landing-page .home-landing[data-home-motion-root] > #patronite.home-patronite {
+        isolation: isolate;
+    }
+    body.home-landing-page .home-landing[data-home-motion-root] > #patronite.home-patronite::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        inset: -28px !important;
+        z-index: -1 !important;
+        background: linear-gradient(rgba(8, 9, 11, 0.55), rgba(8, 9, 11, 0.55)),
+            url('galeria/_responsive/zdjecia_mobile/80m-w640.webp') center / cover !important;
+        filter: blur(18px) !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: none;
+    }
+    body.home-landing-page .home-news-v2 .reveal,
+    body.home-landing-page .home-news-v2 .home-news-v2-card,
+    body.home-landing-page .home-news-v2 .home-news-v2-card picture {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+    body.home-landing-page .home-shows.home-shows-animated .home-show {
+        animation: none !important;
+    }
+    .background-slider img.active {
+        animation: none !important;
+        transform: none !important;
+        will-change: opacity !important;
+    }
+}
+
+
+/* Section boundaries use spacing and backgrounds, without drawn separators. */
+body.home-landing-page .home-landing[data-home-motion-root] > section {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+}
+body.home-landing-page .home-landing[data-home-motion-root] > section.home-section::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Keep the compact footer structure, with the site's dark surfaces and controls. */
+body > footer.shop-footer,
+body.home-landing-page > footer.shop-footer,
+body:has(.home-landing[data-home-motion-root]) > footer.shop-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 40px 0 max(28px, env(safe-area-inset-bottom)) !important;
+    border: 0 !important;
+    background: #08090b !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+body > footer.shop-footer::before,
+body > footer.shop-footer::after {
+    content: none !important;
+    display: none !important;
+}
+body > footer.shop-footer > .container.shop-footer-compact {
+    gap: 18px !important;
+}
+body > footer.shop-footer .shop-footer-newsletter {
+    gap: 12px !important;
+    margin: 0 auto !important;
+}
+body > footer.shop-footer .shop-footer-newsletter-status:empty {
+    display: none !important;
+}
+body > footer.shop-footer .shop-footer-newsletter-lead {
+    font-size: 0.94rem !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase;
+    color: #fff !important;
+}
+body > footer.shop-footer .shop-footer-newsletter-form input[type="email"],
+body > footer.shop-footer .shop-footer-newsletter-form button[type="submit"] {
+    height: 44px !important;
+    border-radius: 4px !important;
+    font-size: 0.86rem !important;
+    min-width: 0;
+}
+body > footer.shop-footer .shop-footer-newsletter-form input[type="email"] {
+    background: rgba(255, 255, 255, 0.045) !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+}
+body > footer.shop-footer .shop-footer-newsletter-legal {
+    font-size: 0.75rem !important;
+    line-height: 1.6 !important;
+    color: #bcbcbc !important;
+    text-align: left !important;
+}
+body > footer.shop-footer .shop-footer-newsletter-legal input {
+    flex: 0 0 auto;
+    margin-top: 0.3em !important;
+    accent-color: #f4002f;
+}
+body > footer.shop-footer .shop-footer-nav {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 10px 24px !important;
+    margin-inline: auto;
+}
+body > footer.shop-footer .shop-footer-nav a,
+body > footer.shop-footer .shop-footer-nav .shop-footer-cookie-link {
+    font-size: 0.8rem !important;
+    line-height: 1.5;
+}
+body > footer.shop-footer .shop-footer-copy {
+    max-width: none !important;
+    font-size: 0.74rem !important;
+    line-height: 1.6 !important;
+    color: #a8a8a8 !important;
+}
+

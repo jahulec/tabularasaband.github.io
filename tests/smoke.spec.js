@@ -1,6 +1,13 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
 const showsData = require('../data/shows.json').shows;
 const pressData = require('../data/press.json');
+const newsDirectory = path.join(__dirname, '../content/news');
+const publishedNewsCount = fs.readdirSync(newsDirectory)
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => JSON.parse(fs.readFileSync(path.join(newsDirectory, file), 'utf8')))
+  .filter((article) => article.published !== false).length;
 
 async function setNecessaryCookieConsent(page) {
   await page.addInitScript(() => {
@@ -81,6 +88,7 @@ test.describe('Press achievements keep CMS-controlled emphasis', () => {
       const accents = page.locator('.press-achievements .press-red');
       await expect(accents).toHaveCount(redHighlights.length);
       await expect(accents.first()).toHaveCSS('color', 'rgb(255, 36, 79)');
+      // The site's genuine Black face is intentionally 900, independent of CMS content.
       await expect(accents.first()).toHaveCSS('font-weight', '900');
 
       const featured = page.locator('.press-achievements .achievement-item-featured');
@@ -326,7 +334,7 @@ test.describe('News editorial reader', () => {
       const cards = page.locator('[data-news-open]');
       const reader = page.locator('[data-news-reader]');
       const grandPrixCard = page.locator('[data-news-open="grand-prix"]');
-      await expect(cards).toHaveCount(12);
+      await expect(cards).toHaveCount(publishedNewsCount);
       await grandPrixCard.click();
 
       await expect(reader).toBeVisible();

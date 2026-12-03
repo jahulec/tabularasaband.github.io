@@ -1,0 +1,16 @@
+{
+  "files": [
+    "00-foundation.css",
+    "10-shared-shell.css",
+    "20-content-pages.css",
+    "30-home-desktop.css",
+    "40-home-mobile.css",
+    "50-navigation-content.css",
+    "60-cookie-consent.css",
+    "70-component-refinements.css",
+    "80-news-reader.css",
+    "90-media-motion.css",
+    "100-typography-shows.css",
+    "110-final-stability.css"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "reference": "b32061c — published appearance before CSS maintenance",
+  "assets": {
+    "styles.min.css": "0eee38584fe0f7c34b235e383e08417edf88fabfcc3e84f2c427cb2ae3612143",
+    "styles-home.min.css": "4fe6c87cf798cbee23d8b114f0740b71f6d9b703815455f68b10e9669a5d3a59",
+    "styles-shows.min.css": "be3379c8b1249a5df70305fdc7743a03c950c1296da1b21821a291f9d9428b54",
+    "styles-gallery.min.css": "5edf31b328d81ee5387e2e18c8bf371a9dd9107b47fe69397d4f6e775f8db25b"
+  }
+}

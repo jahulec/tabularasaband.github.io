@@ -32,6 +32,13 @@ jobs:
       - name: Encoding check
         run: npm run check:encoding
 
+      - name: Build assets and preserve rendered CSS
+        run: |
+          npm run build:assets
+          npm run check:styles
+          npm run check:seo
+          npm run test:generator
+
       - name: Smoke tests
         run: npm run test:smoke
 

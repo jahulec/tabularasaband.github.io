@@ -4,8 +4,10 @@ import crypto from "node:crypto";
 import { transform } from "lightningcss";
 import { PurgeCSS } from "purgecss";
 import { minify } from "terser";
+import { composeStyles } from "./build-styles.mjs";
 
 const ROOT = process.cwd();
+await composeStyles();
 
 async function buildCss(sourceName, outputName, content) {
   const sourcePath = path.join(ROOT, sourceName);

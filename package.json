@@ -20,7 +20,9 @@
     "build:cms": "node scripts/build-cms.mjs && node scripts/sync-shows-from-calendar.mjs --render-only && node scripts/export-bandsintown-events.mjs && node scripts/build-assets.mjs",
     "export:bandsintown": "node scripts/export-bandsintown-events.mjs",
     "update-slider": "node scripts/update-slider.mjs",
-    "rebuild-gallery": "node scripts/rebuild-gallery.mjs"
+    "rebuild-gallery": "node scripts/rebuild-gallery.mjs",
+    "check:styles": "node scripts/build-styles.mjs --check && node scripts/check-style-parity.mjs",
+    "styles:baseline": "node scripts/check-style-parity.mjs --write"
   },
   "keywords": [],
   "author": "",

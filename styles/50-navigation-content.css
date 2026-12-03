@@ -1,0 +1,358 @@
+/* Mobile menu: let the drawer cover the header chrome, while logo + toggle stay above it */
+@media (max-width: 900px) {
+    .shop-header.menu-open {
+        background: transparent !important;
+    }
+
+    .shop-header.menu-open .header-inner,
+    body.home-landing-page .shop-header.menu-open .header-inner {
+        z-index: auto !important;
+    }
+
+    .shop-header.menu-open .brand,
+    .shop-header.menu-open .header-actions,
+    .shop-header.menu-open .hamburger-btn,
+    body.home-landing-page .shop-header.menu-open .brand,
+    body.home-landing-page .shop-header.menu-open .header-actions,
+    body.home-landing-page .shop-header.menu-open .hamburger-btn {
+        position: relative !important;
+        z-index: 10090 !important;
+    }
+
+    .shop-header.menu-open .header-mobile-lang,
+    body.home-landing-page .shop-header.menu-open .header-mobile-lang {
+        position: relative !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+    }
+
+    .shop-header .mobile-nav,
+    body.home-landing-page .shop-header .mobile-nav,
+    body.home-landing-page .mobile-nav {
+        inset: 0 !important;
+        z-index: 10060 !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transition:
+            opacity 0.28s ease,
+            visibility 0s linear 0.28s !important;
+    }
+
+    .shop-header .mobile-nav::before,
+    body.home-landing-page .shop-header .mobile-nav::before,
+    body.home-landing-page .mobile-nav::before {
+        inset: 0 !important;
+        background: rgba(0, 0, 0, 0.56) !important;
+        opacity: 0 !important;
+        transition: opacity 0.28s ease !important;
+    }
+
+    .shop-header .mobile-nav.active,
+    body.home-landing-page .shop-header .mobile-nav.active,
+    body.home-landing-page .mobile-nav.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transition-delay: 0s !important;
+    }
+
+    .shop-header .mobile-nav.active::before,
+    body.home-landing-page .shop-header .mobile-nav.active::before,
+    body.home-landing-page .mobile-nav.active::before {
+        opacity: 1 !important;
+    }
+
+    .shop-header .mobile-nav-panel,
+    body.home-landing-page .shop-header .mobile-nav-panel,
+    body.home-landing-page .mobile-nav-panel {
+        top: 0 !important;
+        height: 100dvh !important;
+        z-index: 10061 !important;
+        padding-top: calc(var(--tr-header-height) + 2px) !important;
+        opacity: 0 !important;
+        transform: translate3d(16px, 0, 0) scale(0.985) !important;
+        transform-origin: right top !important;
+        transition:
+            transform 0.36s cubic-bezier(0.22, 0.78, 0.18, 1),
+            opacity 0.24s ease !important;
+        will-change: transform, opacity !important;
+    }
+
+    .shop-header .mobile-nav.active .mobile-nav-panel,
+    body.home-landing-page .shop-header .mobile-nav.active .mobile-nav-panel,
+    body.home-landing-page .mobile-nav.active .mobile-nav-panel {
+        opacity: 1 !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+    }
+
+    .shop-header .mobile-nav-link,
+    body.home-landing-page .shop-header .mobile-nav-link,
+    body.home-landing-page .mobile-nav-link {
+        outline: 0 !important;
+        box-shadow: none !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    .shop-header .mobile-nav-link:hover,
+    .shop-header .mobile-nav-link:focus,
+    .shop-header .mobile-nav-link:focus-visible,
+    .shop-header .mobile-nav-link:active,
+    body.home-landing-page .shop-header .mobile-nav-link:hover,
+    body.home-landing-page .shop-header .mobile-nav-link:focus,
+    body.home-landing-page .shop-header .mobile-nav-link:focus-visible,
+    body.home-landing-page .shop-header .mobile-nav-link:active,
+    body.home-landing-page .mobile-nav-link:hover,
+    body.home-landing-page .mobile-nav-link:focus,
+    body.home-landing-page .mobile-nav-link:focus-visible,
+    body.home-landing-page .mobile-nav-link:active {
+        outline: 0 !important;
+        border-color: transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Shared shell: keep footer at bottom when page content is short */
+body.shared-shell-page {
+    min-height: 100dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body.shared-shell-page > footer.shop-footer {
+    margin-top: auto !important;
+}
+
+/* Shop status text: avoid duplicate copy on desktop */
+#news .shop-status-message {
+    display: none !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 900px) {
+    #news .shop-status-message {
+        display: block !important;
+        margin: 4px 0 0 !important;
+        max-width: 640px !important;
+        color: rgba(255, 255, 255, 0.86) !important;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4) !important;
+    }
+}
+
+/* Home landing corrections: keep desktop composition and make mobile news static. */
+.home-landing,
+.home-landing[data-home-motion-root] {
+    font-family: 'PoppinsBlack', sans-serif;
+}
+
+.home-landing[data-home-motion-root] .home-news-card,
+.home-landing[data-home-motion-root] .home-news-card > div,
+.home-landing[data-home-motion-root] .home-news-card p,
+.home-landing[data-home-motion-root] .home-news-card h3,
+.home-landing[data-home-motion-root] .home-news-card-lead h3 {
+    text-align: left !important;
+}
+
+.home-landing[data-home-motion-root] .home-news-card h3,
+.home-landing[data-home-motion-root] .home-news-card-lead h3 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+@media (max-width: 760px) {
+    body.home-motion-static .home-landing[data-home-motion-root] [data-home-motion],
+    body.home-motion-static .home-landing[data-home-motion-root] [data-motion-mask],
+    body.home-motion-static .home-landing[data-home-motion-root] [data-motion-mask] img,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-video-frame,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-video-frame iframe,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-show,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card picture,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery-media,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery-media picture,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery-copy,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery-text {
+        transform: none !important;
+        clip-path: none !important;
+        filter: none !important;
+        will-change: auto !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-shows,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news,
+    body.home-motion-static .home-landing[data-home-motion-root] #news.home-page.home-news,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery {
+        min-height: auto !important;
+        padding-bottom: clamp(62px, 16vw, 88px) !important;
+        overflow: hidden !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-pinned-stage,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-stage,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-shows-stage,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery-stage,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-shows-track {
+        position: relative !important;
+        top: auto !important;
+        display: grid !important;
+        gap: clamp(14px, 3.6vw, 24px);
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        justify-items: stretch !important;
+        text-align: left !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-shows .home-section-lead,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news .home-section-lead,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery-copy,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-gallery-text {
+        position: relative !important;
+        top: auto !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-viewport {
+        position: relative !important;
+        top: auto !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: clamp(28px, 7vw, 38px) 0 0 !important;
+        overflow: visible !important;
+        contain: none !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-grid {
+        position: relative !important;
+        inset: auto !important;
+        top: auto !important;
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        gap: 22px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        will-change: auto !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card-lead,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-strip,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card:nth-child(n + 6),
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-extra,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-extra:nth-of-type(n + 7) {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto auto !important;
+        flex: none !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 14px 0 0 !important;
+        text-align: left !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card picture,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card-lead picture,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-strip picture {
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 14px 0 0 !important;
+        aspect-ratio: 16 / 10 !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news-card > div {
+        min-height: 0 !important;
+        padding: 14px 0 18px !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news .home-section-lead {
+        align-items: flex-start !important;
+        justify-items: start !important;
+        text-align: left !important;
+    }
+
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news .home-section-lead > *,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news .home-section-kicker,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news #welcome,
+    body.home-motion-static .home-landing[data-home-motion-root] .home-news .home-section-lead > p:not(.home-section-kicker) {
+        width: 100% !important;
+        max-width: 30rem !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        text-align: left !important;
+    }
+}
+
+/* Desktop subpages: keep copy left-aligned without changing the home landing. */
+@media (min-width: 901px) {
+    body:not(:has(.home-landing)) #news,
+    body:not(:has(.home-landing)) #news.hero,
+    body:not(:has(.home-landing)) #news.concerts-section,
+    body:not(:has(.home-landing)) #news.music-section,
+    body:not(:has(.home-landing)) .legacy-content {
+        text-align: left !important;
+        align-items: flex-start !important;
+    }
+
+    body:not(:has(.home-landing)) #news > *,
+    body:not(:has(.home-landing)) #news h1,
+    body:not(:has(.home-landing)) #news h2,
+    body:not(:has(.home-landing)) #news h3,
+    body:not(:has(.home-landing)) #news h4,
+    body:not(:has(.home-landing)) #news p,
+    body:not(:has(.home-landing)) #news li,
+    body:not(:has(.home-landing)) #news label,
+    body:not(:has(.home-landing)) #news small,
+    body:not(:has(.home-landing)) #news .hero-content.page-hero-intro,
+    body:not(:has(.home-landing)) #news .eyebrow.page-hero-eyebrow,
+    body:not(:has(.home-landing)) #news .page-hero-title,
+    body:not(:has(.home-landing)) #news .lead.page-hero-subtitle,
+    body:not(:has(.home-landing)) #news .article,
+    body:not(:has(.home-landing)) #news .article-content,
+    body:not(:has(.home-landing)) #news .article-with-image,
+    body:not(:has(.home-landing)) #news .history,
+    body:not(:has(.home-landing)) #news .press-history,
+    body:not(:has(.home-landing)) #news .press-achievements,
+    body:not(:has(.home-landing)) #news .rider-section,
+    body:not(:has(.home-landing)) #news .song,
+    body:not(:has(.home-landing)) #news .concert-item,
+    body:not(:has(.home-landing)) #news .contact-container,
+    body:not(:has(.home-landing)) #news .contact-info,
+    body:not(:has(.home-landing)) #news .contact-info-panel,
+    body:not(:has(.home-landing)) #news .contact-form-panel,
+    body:not(:has(.home-landing)) .legacy-content h1,
+    body:not(:has(.home-landing)) .legacy-content h2,
+    body:not(:has(.home-landing)) .legacy-content h3,
+    body:not(:has(.home-landing)) .legacy-content p,
+    body:not(:has(.home-landing)) .legacy-content li {
+        text-align: left !important;
+    }
+
+    body:not(:has(.home-landing)) #news .hero-content.page-hero-intro,
+    body:not(:has(.home-landing)) #news .page-hero-title,
+    body:not(:has(.home-landing)) #news .lead.page-hero-subtitle,
+    body:not(:has(.home-landing)) #news .press-history > *,
+    body:not(:has(.home-landing)) #news .press-achievements,
+    body:not(:has(.home-landing)) #news .rider-section,
+    body:not(:has(.home-landing)) .legacy-content h1,
+    body:not(:has(.home-landing)) .legacy-content h2,
+    body:not(:has(.home-landing)) .legacy-content h3 {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+}
+

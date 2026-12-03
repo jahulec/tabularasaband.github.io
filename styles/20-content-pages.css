@@ -1,0 +1,752 @@
+/* About page parity with press + store-like member card hover */
+#news.about-page .members-container {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin-top: 18px !important;
+    margin-bottom: 34px !important;
+    padding: 0 !important;
+    width: min(900px, 100%) !important;
+    height: auto !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    scroll-padding: 0 !important;
+}
+
+#news.about-page .member {
+    --card-rotate-x: 0deg;
+    --card-rotate-y: 0deg;
+    --card-parallax-x: 0px;
+    --card-parallax-y: 0px;
+    position: relative !important;
+    flex: initial !important;
+    width: 100% !important;
+    height: clamp(180px, 21vw, 250px) !important;
+    margin: 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: rgba(6, 8, 13, 0.72) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34) !important;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    scroll-snap-align: unset !important;
+}
+
+#news.about-page .member:first-child,
+#news.about-page .member:last-child {
+    margin: 0 !important;
+}
+
+#news.about-page .member img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 0 !important;
+    transform: scale(1.03);
+    filter: saturate(0.95) contrast(1.02);
+    transition: transform 0.32s ease, opacity 0.26s ease;
+}
+
+#news.about-page .member::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.24) !important;
+    opacity: 0 !important;
+    transition: opacity 0.22s ease !important;
+    pointer-events: none !important;
+}
+
+#news.about-page .member::after {
+    content: attr(data-member) !important;
+    position: absolute !important;
+    inset: auto 0 0 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 9px 11px !important;
+    color: #fff !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.01em !important;
+    text-align: left !important;
+    opacity: 0 !important;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.86) 100%) !important;
+    pointer-events: none !important;
+}
+
+#news.about-page .member.active::before,
+#news.about-page .member:hover::before,
+#news.about-page .member:focus-within::before {
+    opacity: 1 !important;
+}
+
+#news.about-page .member.active::after,
+#news.about-page .member:hover::after,
+#news.about-page .member:focus-within::after {
+    opacity: 1 !important;
+    transform: translateY(0);
+}
+
+#news.about-page .member:focus-within {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42) !important;
+}
+
+#news.about-page .member:focus-within img {
+    transform: scale(1.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #news.about-page .member.is-parallax-active,
+    #news.about-page .member:hover {
+        transform: perspective(900px) translateY(-3px) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y));
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    #news.about-page .member:hover img,
+    #news.about-page .member.is-parallax-active img,
+    #news.about-page .member:focus-within img {
+        transform: translate3d(calc(var(--card-parallax-x) * -0.16), calc(var(--card-parallax-y) * -0.16), 0) scale(1.08);
+    }
+}
+
+#news.about-page .member.reveal.reveal-visible {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 520ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+
+@media (hover: none) {
+    #news.about-page .member,
+    #news.about-page .member:hover,
+    #news.about-page .member:focus-within,
+    #news.about-page .member.is-parallax-active {
+        transform: none !important;
+    }
+
+    #news.about-page .member:hover img,
+    #news.about-page .member:focus-within img,
+    #news.about-page .member.is-parallax-active img {
+        transform: scale(1.03) !important;
+    }
+}
+
+#news.about-page .member.active img {
+    transform: scale(1.08);
+}
+
+#news.about-page .about-history {
+    width: min(900px, 100%) !important;
+    margin-top: 8px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+#news.about-page .about-history > h2 {
+    margin: 24px 0 14px !important;
+    line-height: 1.16 !important;
+}
+
+#news.about-page .about-history > h3 {
+    margin: 18px 0 14px !important;
+    line-height: 1.22 !important;
+}
+
+#news.about-page .about-history > p {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+}
+
+#news.about-page .about-history p {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+#news.about-page > h2 {
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+@media (max-width: 900px) {
+    #news .hero-content.page-hero-intro,
+    #news .page-hero-title,
+    #news .eyebrow.page-hero-eyebrow,
+    #news .lead.page-hero-subtitle {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #news.about-page > h2 {
+        margin-top: 34px !important;
+        margin-bottom: 14px !important;
+        text-align: center !important;
+    }
+
+    #news.about-page .members-container {
+        display: flex !important;
+        width: 100% !important;
+        gap: 10px !important;
+        margin-top: 14px !important;
+        margin-bottom: 34px !important;
+        padding: 2px 0 4px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scroll-snap-type: x mandatory !important;
+        -ms-overflow-style: none !important;
+        scrollbar-width: none !important;
+    }
+
+    #news.about-page .members-container::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    #news.about-page .member {
+        flex: 0 0 clamp(156px, 43vw, 196px) !important;
+        width: auto !important;
+        height: clamp(190px, 58vw, 248px) !important;
+        scroll-snap-align: center !important;
+    }
+
+    #news.about-page .member::after {
+        text-align: center !important;
+        font-size: 0.78rem !important;
+        padding: 8px 9px !important;
+    }
+
+    #news.about-page .about-history {
+        margin-top: 0 !important;
+    }
+
+    #news.about-page .about-history > h2,
+    #news.about-page .about-history > h3,
+    #news.about-page .about-history > p {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #news.about-page .about-history > h2 {
+        margin-top: 34px !important;
+        margin-bottom: 14px !important;
+    }
+
+    #news.about-page .about-history > h3 {
+        margin-top: 24px !important;
+        margin-bottom: 12px !important;
+    }
+
+    #news.about-page .about-history > p {
+        width: min(560px, 100%) !important;
+        margin-bottom: 18px !important;
+        line-height: 1.7 !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #news.about-page .members-container {
+        --about-member-gap: 10px;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: var(--about-member-gap) !important;
+        width: min(430px, 100%) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 14px !important;
+        margin-bottom: 34px !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        scroll-snap-type: none !important;
+    }
+
+    #news.about-page .member {
+        flex: initial !important;
+        width: 100% !important;
+        height: clamp(176px, 46vw, 224px) !important;
+        scroll-snap-align: unset !important;
+    }
+
+    #news.about-page .member:last-child {
+        grid-column: 1 / -1 !important;
+        width: calc((100% - var(--about-member-gap)) / 2) !important;
+        justify-self: center !important;
+    }
+}
+
+/* Contact page parity with press/about */
+#news.contact-page .contact-layout {
+    width: min(900px, 100%) !important;
+    margin-top: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+}
+
+#news.contact-page .contact-container,
+#news.contact-page .contact-info {
+    width: min(760px, 100%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#news.contact-page .contact-form-panel > h2,
+#news.contact-page .contact-info-panel > h2 {
+    line-height: 1.16 !important;
+}
+
+#news.contact-page .contact-form-panel > h2 {
+    margin: 24px 0 14px !important;
+}
+
+#news.contact-page .contact-info-panel > h2 {
+    margin: 30px 0 14px !important;
+}
+
+#news.contact-page .contact-form {
+    width: min(620px, 100%) !important;
+    display: grid !important;
+    gap: 12px !important;
+    margin: 0 !important;
+}
+
+#news.contact-page .form-group {
+    margin: 0 !important;
+    display: grid !important;
+    gap: 6px !important;
+}
+
+#news.contact-page .form-group label {
+    margin: 0 !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.25 !important;
+}
+
+#news.contact-page .form-group input,
+#news.contact-page .form-group textarea {
+    width: 100% !important;
+    padding: 11px 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 10px !important;
+    background: rgba(0, 0, 0, 0.36) !important;
+    color: #fff !important;
+    font-size: 0.95rem !important;
+    line-height: 1.35 !important;
+    transition: border-color 0.16s ease, background-color 0.16s ease !important;
+}
+
+#news.contact-page .form-group input::placeholder,
+#news.contact-page .form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.56) !important;
+}
+
+#news.contact-page .form-group textarea {
+    min-height: 124px !important;
+    resize: vertical !important;
+}
+
+#news.contact-page .form-group input:focus-visible,
+#news.contact-page .form-group textarea:focus-visible {
+    outline: none !important;
+    border-color: rgba(244, 0, 47, 0.86) !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+}
+
+#news.contact-page .contact-submit {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-height: 42px !important;
+    justify-self: start !important;
+    margin: 2px 0 0 !important;
+    padding: 10px 16px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #f4002f !important;
+    color: #fff !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    cursor: pointer !important;
+    transition: transform 0.16s ease, background-color 0.16s ease !important;
+}
+
+#news.contact-page .contact-submit:hover,
+#news.contact-page .contact-submit:focus-visible {
+    background: #ff1947 !important;
+    transform: translateY(-1px) !important;
+}
+
+#news.contact-page .contact-info-panel p {
+    margin: 0 0 10px !important;
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+}
+
+#news.contact-page .contact-info-panel p:last-child {
+    margin-bottom: 0 !important;
+}
+
+#news.contact-page .contact-info-panel a {
+    color: #f4002f !important;
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+    transition: color 0.16s ease !important;
+}
+
+#news.contact-page .contact-info-panel a:hover,
+#news.contact-page .contact-info-panel a:focus-visible {
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+#news.contact-page .contact-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+@media (max-width: 900px) {
+    #news.contact-page .contact-layout {
+        margin-top: 0 !important;
+    }
+
+    #news.contact-page .contact-container,
+    #news.contact-page .contact-info,
+    #news.contact-page .contact-form {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #news.contact-page .contact-form-panel > h2,
+    #news.contact-page .contact-info-panel > h2,
+    #news.contact-page .contact-info-panel p,
+    #news.contact-page .contact-muted {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #news.contact-page .contact-form-panel > h2 {
+        margin-top: 34px !important;
+        margin-bottom: 14px !important;
+    }
+
+    #news.contact-page .contact-info-panel > h2 {
+        margin-top: 34px !important;
+        margin-bottom: 14px !important;
+    }
+
+    #news.contact-page .contact-submit {
+        justify-self: center !important;
+    }
+}
+
+/* Shows page parity with press/about */
+#news.shows-page .shows-list {
+    width: min(900px, 100%) !important;
+    margin-top: 34px !important;
+    display: grid !important;
+    gap: 0 !important;
+}
+
+#news.shows-page .concert-item {
+    width: min(900px, 100%) !important;
+    margin: 0 !important;
+    padding: 0 0 24px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 140px;
+}
+
+#news.shows-page .concert-item + .concert-item {
+    padding-top: 24px !important;
+}
+
+#news.shows-page .concert-item.is-past-show {
+    opacity: 0.42 !important;
+    filter: grayscale(1) saturate(0.2) !important;
+}
+
+#news.shows-page .concert-item.is-past-show h3,
+#news.shows-page .concert-item.is-past-show .concert-date {
+    color: rgba(190, 190, 190, 0.78) !important;
+    text-shadow: none !important;
+}
+
+#news.shows-page .concert-item.is-past-show .concert-date {
+    border-color: rgba(180, 180, 180, 0.24) !important;
+    background: rgba(18, 18, 18, 0.36) !important;
+}
+
+#news.shows-page .concert-item.is-past-show .ticket-btn {
+    background: #5f5f5f !important;
+    color: rgba(255, 255, 255, 0.78) !important;
+    cursor: default !important;
+    pointer-events: none !important;
+    transform: none !important;
+}
+
+#news.shows-page .concert-item.is-past-show .ticket-btn:hover,
+#news.shows-page .concert-item.is-past-show .ticket-btn:focus-visible {
+    background: #5f5f5f !important;
+    color: rgba(255, 255, 255, 0.78) !important;
+    transform: none !important;
+}
+
+#news.shows-page .concert-item h3 {
+    margin: 0 0 10px !important;
+    font-size: clamp(1.55rem, 2.5vw, 2.3rem) !important;
+    line-height: 1.14 !important;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.46) !important;
+}
+
+#news.shows-page .concert-date {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 0 12px !important;
+    padding: 4px 9px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    background: rgba(3, 7, 14, 0.44) !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: 0.76rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.07em !important;
+    text-transform: uppercase !important;
+}
+
+#news.shows-page .ticket-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    min-height: 40px !important;
+    padding: 10px 16px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #f4002f !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    transition: transform 0.16s ease, background-color 0.16s ease !important;
+}
+
+#news.shows-page .ticket-btn:hover,
+#news.shows-page .ticket-btn:focus-visible {
+    background: #ff1947 !important;
+    color: #fff !important;
+    transform: translateY(-1px) !important;
+}
+
+#news.shows-page .shows-empty-state {
+    margin: 18px 0 0 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+}
+
+@media (max-width: 900px) {
+    #news.shows-page .shows-list {
+        margin-top: 34px !important;
+    }
+
+    #news.shows-page .concert-item {
+        width: min(640px, 100%) !important;
+        text-align: center !important;
+    }
+
+    #news.shows-page .concert-item h3,
+    #news.shows-page .concert-date {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        text-align: center !important;
+    }
+
+    #news.shows-page .concert-item h3 {
+        font-size: clamp(1.32rem, 7vw, 2.02rem) !important;
+        line-height: 1.17 !important;
+    }
+
+    #news.shows-page .ticket-btn {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #news.shows-page .concert-item {
+        padding-bottom: 20px !important;
+    }
+
+    #news.shows-page .concert-item + .concert-item {
+        padding-top: 20px !important;
+    }
+}
+
+/* Music page parity with press/about/shows */
+#news.music-page > h2 {
+    width: min(900px, 100%) !important;
+    margin: 34px 0 14px !important;
+    line-height: 1.16 !important;
+}
+
+#news.music-page .music-platforms {
+    width: min(900px, 100%) !important;
+    margin: 0 0 34px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+}
+
+#news.music-page .music-platforms__link {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    background: rgba(0, 0, 0, 0.22) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease !important;
+}
+
+#news.music-page .music-platforms__link:hover,
+#news.music-page .music-platforms__link:focus-visible {
+    transform: translateY(-1px) !important;
+    border-color: rgba(255, 255, 255, 0.44) !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+}
+
+#news.music-page .music-platforms__icon {
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+    object-fit: contain !important;
+}
+
+#news.music-page .videos {
+    width: min(980px, 100%) !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 22px !important;
+}
+
+#news.music-page > h1 + .videos,
+#news.music-page > .hero-content.page-hero-intro + .videos {
+    margin-top: 34px !important;
+}
+
+#news.music-page .song {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: grid !important;
+    gap: 11px !important;
+    text-align: left !important;
+}
+
+#news.music-page .song > h3 {
+    margin: 0 !important;
+    font-size: clamp(1.24rem, 2.1vw, 1.6rem) !important;
+    line-height: 1.2 !important;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.44) !important;
+}
+
+#news.music-page .video-container {
+    position: relative !important;
+    width: 100% !important;
+    padding-bottom: 56.25% !important;
+    height: 0 !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: rgba(0, 0, 0, 0.28) !important;
+}
+
+#news.music-page .video-container iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+}
+
+#news.music-page .spotify-wrapper {
+    margin-top: 0 !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: rgba(0, 0, 0, 0.22) !important;
+}
+
+#news.music-page .spotify-wrapper iframe {
+    width: 100% !important;
+    height: 152px !important;
+    border: 0 !important;
+}
+
+@media (max-width: 980px) {
+    #news.music-page .videos {
+        width: min(760px, 100%) !important;
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 900px) {
+    #news.music-page > h2,
+    #news.music-page .song > h3 {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #news.music-page .music-platforms {
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #news.music-page .videos {
+        width: min(640px, 100%) !important;
+        margin-top: 26px !important;
+        gap: 22px !important;
+    }
+
+    #news.music-page .song {
+        text-align: center !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #news.music-page > h2 {
+        margin-top: 34px !important;
+    }
+
+    #news.music-page .song > h3 {
+        font-size: clamp(1.14rem, 7vw, 1.42rem) !important;
+    }
+}
+
