@@ -561,18 +561,18 @@
       "title": "Voodoo | Warszawa",
       "location": "VooDoo Club, Aleja Prymasa Tysiąclecia 48A, Warszawa",
       "ticketUrl": "https://gdziebilet.pl/wydarzenie/tabula-rasa-warszawa-2026-12-05",
+      "titleEn": "VooDoo | Warsaw",
+      "venue": "VooDoo Club",
       "country": "Poland",
+      "address": "Aleja Prymasa Tysiąclecia 48A",
+      "city": "Warszawa",
       "timezone": "Europe/Warsaw",
       "endDate": "2026-12-05",
       "ticketType": "Tickets",
       "onSaleDate": "2026-09-05",
       "scheduleDate": "2026-09-05",
       "publishToBandsintown": true,
-      "doNotAnnounce": false,
-      "titleEn": "VooDoo | Warsaw",
-      "venue": "VooDoo Club",
-      "city": "Warszawa",
-      "address": "Aleja Prymasa Tysiąclecia 48A"
+      "doNotAnnounce": false
     },
     {
       "date": "2026-12-13",
@@ -580,18 +580,18 @@
       "title": "Trackstone+Bullet Haze+Tabula Rasa | Klub Grafitti Lublin",
       "location": "Klub Graffiti, ul. Bernardyńska 3, Lublin",
       "ticketUrl": "https://facebook.com/events/s/trackstone-bullet-haze-tabula-/2288139378660215/",
+      "titleEn": "Trackstone + Bullet Haze + Tabula Rasa | Klub Graffiti, Lublin",
+      "venue": "Klub Graffiti",
       "country": "Poland",
+      "address": "ul. Bernardyńska 3",
+      "city": "Lublin",
       "timezone": "Europe/Warsaw",
       "endDate": "2026-12-13",
       "ticketType": "Tickets",
       "onSaleDate": "2026-11-30",
       "scheduleDate": "2026-11-30",
       "publishToBandsintown": false,
-      "doNotAnnounce": false,
-      "titleEn": "Trackstone + Bullet Haze + Tabula Rasa | Klub Graffiti, Lublin",
-      "venue": "Klub Graffiti",
-      "city": "Lublin",
-      "address": "ul. Bernardyńska 3"
+      "doNotAnnounce": false
     },
     {
       "date": "2027-06-05",
@@ -599,16 +599,16 @@
       "title": "Rolandfest | Stendal, Niemcy",
       "location": "Stendal, Germany",
       "ticketUrl": "",
+      "titleEn": "Rolandfest | Stendal, Germany",
       "country": "Germany",
+      "city": "Stendal",
       "timezone": "Europe/Berlin",
       "endDate": "2027-06-05",
       "ticketType": "Tickets",
       "onSaleDate": "2026-10-21",
       "scheduleDate": "2026-10-21",
       "publishToBandsintown": false,
-      "doNotAnnounce": false,
-      "titleEn": "Rolandfest | Stendal, Germany",
-      "city": "Stendal"
+      "doNotAnnounce": false
     }
   ]
 }
